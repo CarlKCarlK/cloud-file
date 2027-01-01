@@ -5,12 +5,17 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
-## [Unreleased]
+## [0.3.2] - 2027-01-01
 
 - Use `object_store::parse_url_opts` directly for HTTP(S) URLs. The
   work-around for apache/arrow-rs#5310 (options ignored for HTTP stores) is
   no longer needed with object_store 0.14.1; add a regression test showing
   options such as `allow_http` reach the store.
+- Upgrade `thiserror` to `2.0.21` and `rand` (dev-dependency) to `0.10.3`,
+  updating `bigram_counts` and `random_line` examples for the `rand` 0.10 API.
+- Refresh `Cargo.lock` dependencies (`tokio` 1.55.1, `bytes` 1.12.2, `url`
+  2.5.9, `anyhow` 1.0.105, `serde_json` 1.0.158, `serde` 1.0.230,
+  `pin-project-lite` 0.2.19) while preserving MSRV 1.85.
 
 ## [0.3.1] - 2026-08-18
 
