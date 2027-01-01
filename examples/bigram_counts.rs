@@ -4,7 +4,7 @@ compile_error!("This code requires a 64-bit target architecture.");
 use cloud_file::CloudFile;
 use futures::pin_mut;
 use futures_util::StreamExt; // Enables `.next()` on streams.
-use rand::{rngs::StdRng, Rng, SeedableRng};
+use rand::{rngs::StdRng, RngExt, SeedableRng};
 use std::{
     cmp::{max, Reverse},
     collections::HashMap,
@@ -22,7 +22,7 @@ async fn count_bigrams(
     let mut rng = if let Some(s) = seed {
         StdRng::seed_from_u64(s)
     } else {
-        StdRng::from_entropy()
+        rand::make_rng()
     };
 
     // Find the document size
@@ -30,7 +30,7 @@ async fn count_bigrams(
 
     // Randomly choose the two-byte ranges to sample
     let range_samples: Vec<Range<u64>> = (0..sample_count)
-        .map(|_| rng.gen_range(0..file_size - 1))
+        .map(|_| rng.random_range(0..file_size - 1))
         .map(|start| start..start + 2)
         .collect();
 

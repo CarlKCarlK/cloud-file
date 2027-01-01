@@ -1,14 +1,14 @@
 use anyhow::anyhow;
 use cloud_file::CloudFile;
 use futures::StreamExt; // Enables `.next()` on streams.
-use rand::{rngs::StdRng, Rng, SeedableRng};
+use rand::{rngs::StdRng, RngExt, SeedableRng};
 use std::str::from_utf8;
 
 async fn random_line(cloud_file: &CloudFile, seed: Option<u64>) -> Result<String, anyhow::Error> {
     let mut rng = if let Some(s) = seed {
         StdRng::seed_from_u64(s)
     } else {
-        StdRng::from_entropy()
+        rand::make_rng()
     };
 
     let mut selected_line = None;
@@ -24,7 +24,7 @@ async fn random_line(cloud_file: &CloudFile, seed: Option<u64>) -> Result<String
 
             // For an explanation of this one-pass random-line algorithm, see
             // https://towardsdatascience.com/interview-question-select-a-random-line-from-a-file-in-rust-c0a8cddcddfb
-            if rng.gen_range(0..=index) == 0 {
+            if rng.random_range(0..=index) == 0 {
                 selected_line = Some(line.to_string());
             }
         }
