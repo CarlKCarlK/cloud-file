@@ -16,8 +16,44 @@ updates:
     directory: "/"
     schedule:
       interval: monthly
-    open-pull-requests-limit: 1
+    open-pull-requests-limit: 3
     groups:
-      cargo:
+      # SemVer-compatible updates for >=1.0 crates (minor + patch).
+      # Pre-1.0 crates are excluded here because Dependabot classifies Cargo
+      # 0.x -> 0.y breaking bumps as "minor" rather than "major" (as seen with
+      # rand 0.8.8 -> 0.10.3 in PR #7).
+      cargo-compatible:
+        applies-to: version-updates
         patterns:
           - "*"
+        exclude-patterns:
+          - "object_store"
+          - "futures"
+          - "futures-util"
+          - "bytecount"
+          - "rand"
+          - "rusoto_credential"
+        update-types:
+          - "minor"
+          - "patch"
+      # SemVer-compatible patch updates for pre-1.0 (0.x) crates.
+      cargo-pre-1-patch:
+        applies-to: version-updates
+        patterns:
+          - "object_store"
+          - "futures"
+          - "futures-util"
+          - "bytecount"
+          - "rand"
+          - "rusoto_credential"
+        update-types:
+          - "patch"
+      # Breaking major updates for >=1.0 crates (grouped so they never block
+      # routine compatible updates). Pre-1.0 0.x -> 0.y breaking bumps remain
+      # ungrouped so each breaking crate gets its own actionable PR.
+      cargo-major:
+        applies-to: version-updates
+        patterns:
+          - "*"
+        update-types:
+          - "major"
